@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///home/mimic/Downloads/gemini-code-1798552475107.html -->
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#008069">
+  <title>Familie Chaos 🚒🥦 – WhatsApp</title>
+  <style>
+    :root {
+      --wa-teal: #008069;
+      --wa-bg: #efeae2;
+      --wa-incoming: #ffffff;
+      --wa-outgoing: #d9fdd3;
+      --wa-text: #111b21;
+      --wa-muted: #667781;
+      --wa-system: #e2f1fa;
+      --wa-system-text: #54656f;
+      --wa-border: #e9edef;
+      --wa-green-btn: #00a884;
+      --shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #111b21;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--wa-text);
+      overflow: hidden;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--wa-bg);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    @media (min-width: 480px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .phone-frame {
+        height: min(920px, 96dvh);
+        border-radius: 34px;
+        border: 8px solid #222b30;
+      }
+    }
+
+    .wa-header {
+      background: var(--wa-teal);
+      color: #fff;
+      padding: calc(env(safe-area-inset-top, 0px) + 8px) 8px 8px 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 10;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn:active { background: rgba(255, 255, 255, 0.14); }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #dfe5e7;
+      color: #111b21;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .chat-meta { flex: 1; min-width: 0; }
+    .chat-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.86);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .header-actions { display: flex; align-items: center; }
+
+    .mini-bar {
+      display: flex;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .mini-bar button {
+      border: 1px solid #d1d7db;
+      background: #fff;
+      color: var(--wa-text);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-bar button.active {
+      background: var(--wa-teal);
+      color: #fff;
+      border-color: var(--wa-teal);
+    }
+
+    .wa-chat {
+      position: relative;
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 8px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      scroll-behavior: smooth;
+      background-color: var(--wa-bg);
+      background-image:
+        radial-gradient(rgba(11, 20, 26, 0.065) 1px, transparent 1px),
+        radial-gradient(rgba(0, 128, 105, 0.05) 1px, var(--wa-bg) 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    .date-chip {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--wa-system-text);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      margin: 4px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .system-msg {
+      align-self: center;
+      max-width: 86%;
+      background: var(--wa-system);
+      color: var(--wa-system-text);
+      font-size: 12px;
+      line-height: 1.35;
+      padding: 5px 11px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      margin: 5px 0;
+      text-align: center;
+    }
+
+    /* Zeile mit Emoji-Profilbild */
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      max-width: 90%;
+      margin-bottom: 4px;
+      animation: popIn 0.16s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .msg-row.incoming { align-self: flex-start; flex-direction: row; }
+    .msg-row.outgoing { align-self: flex-end; flex-direction: row-reverse; }
+
+    .emoji-pfp {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      user-select: none;
+    }
+    .emoji-pfp.hidden {
+      visibility: hidden;
+    }
+
+    .msg-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .bubble {
+      position: relative;
+      background: var(--wa-incoming);
+      border-radius: 8px;
+      padding: 6px 8px 6px 9px;
+      box-shadow: var(--shadow);
+      font-size: 14.2px;
+      line-height: 1.36;
+      word-wrap: break-word;
+    }
+
+    .msg-row.outgoing .bubble { background: var(--wa-outgoing); }
+
+    .msg-row.incoming.first .bubble { border-top-left-radius: 0; }
+    .msg-row.incoming.first .bubble::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 8px;
+      height: 13px;
+      background: var(--wa-incoming);
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+    }
+
+    .msg-row.outgoing.first .bubble { border-top-right-radius: 0; }
+    .msg-row.outgoing.first .bubble::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -8px;
+      width: 8px;
+      height: 13px;
+      background: var(--wa-outgoing);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    .sender {
+      font-size: 12.2px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .msg-text { white-space: pre-line; }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 215px;
+      padding: 2px 0;
+    }
+
+    .play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: #8696a0;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+    .play-btn.playing { background: var(--wa-green-btn); }
+
+    .wave-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .wave-bars { display: flex; align-items: center; gap: 2px; height: 20px; }
+    .wave-bars span { flex: 1; border-radius: 2px; background: #b7c2c8; transition: background 0.15s; }
+    .wave-bars span.active { background: var(--wa-green-btn); }
+    .voice-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--wa-muted); }
+
+    .voice-transcript {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(102, 119, 129, 0.25);
+      font-size: 12.5px;
+      font-style: italic;
+      color: #3b4a54;
+      display: none;
+    }
+    .voice-transcript.show { display: block; }
+
+    .meta-line {
+      float: right;
+      margin: 4px 0 -2px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      color: var(--wa-muted);
+      user-select: none;
+    }
+
+    .checks { color: #53bdeb; font-weight: 700; letter-spacing: -3px; font-size: 12px; }
+
+    .reactions {
+      display: flex;
+      gap: 3px;
+      margin-top: -5px;
+      padding: 0 6px;
+      z-index: 2;
+    }
+    .msg-row.outgoing .reactions { justify-content: flex-end; }
+    .reaction-pill {
+      background: #fff;
+      border: 1px solid var(--wa-border);
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 11.5px;
+      box-shadow: var(--shadow);
+    }
+
+    .wa-footer {
+      background: transparent;
+      padding: 4px 8px calc(env(safe-area-inset-bottom, 0px) + 8px);
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .input-pill {
+      flex: 1;
+      background: #fff;
+      border-radius: 24px;
+      display: flex;
+      align-items: flex-end;
+      padding: 6px 10px;
+      box-shadow: var(--shadow);
+      gap: 6px;
+    }
+
+    .input-pill textarea {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      resize: none;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.35;
+      max-height: 100px;
+      background: transparent;
+      color: var(--wa-text);
+    }
+
+    .pill-btn {
+      border: 0;
+      background: transparent;
+      color: var(--wa-muted);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .send-fab {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--wa-teal);
+      color: #fff;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+    .send-fab:active { transform: scale(0.95); }
+    .step-bar button { flex: 1; padding: 6px; font-size: 13px; }
+    .mini-bar button:disabled { opacity: .4; cursor: default; }
+    .typing { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--wa-muted); }
+    .typing i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: dot 1s infinite; }
+    .typing i:nth-child(2) { animation-delay: .15s; }
+    .typing i:nth-child(3) { animation-delay: .3s; }
+    .typing span { margin-left: 4px; }
+    @keyframes dot { 30% { transform: translateY(-4px); } }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <header class="wa-header">
+      <button class="icon-btn" type="button" aria-label="Zurück">←</button>
+      <div class="avatar">🚒</div>
+      <div class="chat-meta">
+        <div class="chat-title">Familie Chaos 🚒🥦</div>
+        <div class="chat-sub">👧🏽 Lina, 🧔🏽‍♂️ Papa, 🐶 Hund, 👩🏼 Nachbarin, 👩🏽‍🎤 Mama</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" aria-label="Video">📹</button>
+        <button class="icon-btn" type="button" aria-label="Anrufen">📞</button>
+        <button class="icon-btn" type="button" aria-label="Menü">⋮</button>
+      </div>
+    </header>
+
+    <div class="mini-bar">
+      <span id="progressLabel">Live 12/50</span>
+      <div style="display:flex;gap:5px;">
+        <button id="replayBtn" type="button">▶ Live-Replay</button>
+        <button id="speedBtn" type="button" class="">1x</button>
+        <button id="clearBtn" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="mini-bar step-bar">
+      <button id="backBtn" type="button">◀ Zurück</button>
+      <button id="nextBtn" type="button">Weiter ▶</button>
+    </div>
+
+    <main class="wa-chat" id="chat"></main>
+
+    <footer class="wa-footer">
+      <div class="input-pill">
+        <button class="pill-btn" id="emojiBtn" type="button" title="Emoji">😊</button>
+        <textarea id="msgInput" rows="1" placeholder="Nachricht als 👧🏽 Lina (6)" style="height: auto;"></textarea>
+      </div>
+      <button class="send-fab" id="sendBtn" type="button" aria-label="Senden">➤</button>
+    </footer>
+  </div>
+
+  <script>
+    const PROFILES = {
+      lina:     { emoji: "👧🏽", bg: "#ffe3ee", color: "#c93b6b" },
+      papa:      { emoji: "🧔🏽‍♂️", bg: "#d9f2ec", color: "#008069" },
+      mama:      { emoji: "👩🏽‍🎤", bg: "#dff3ff", color: "#0077b6" },
+      hund:      { emoji: "🐶",  bg: "#f7e6cf", color: "#a65a17" },
+      nachbarin: { emoji: "👩🏼", bg: "#ece4fa", color: "#6d4fa3" },
+      feuerwehr: { emoji: "🚒",  bg: "#fde0e0", color: "#c62828" },
+      trupp:     { emoji: "🧯",  bg: "#ffebd6", color: "#d85a00" }
+    };
+
+    const MESSAGES = [
+      { type: "date", label: "Heute" },
+      { id: "m1", key: "lina", sender: "Lina (6)", out: true, time: "19:41",
+        text: "OH SCHOKOLADEN-NUGGETS, NEIN!! Der Herd ist an!!\nUnd Mama ist auf einem KONZERT in einem ANDEREN LAND!! Und jetzt ist es hier super heiß!!",
+        reactions: ["🔥 2", "😅 1"] },
+      { id: "m2", key: "nachbarin", sender: "Nachbarin", out: false, time: "19:41",
+        text: "Äh… ich stehe gerade vor eurer Tür. Soll ich die 112 rufen?" },
+      { id: "m3", key: "lina", sender: "Lina (6)", out: true, time: "19:42",
+        text: "NEIN, DU ZIMTSCHNECKEN-KOPF!! Erst kommt das Abendessen!!" },
+      { id: "m4", key: "lina", sender: "Lina (6)", out: true, time: "19:42",
+        voice: { duration: "0:04", transcript: "„OH PUDDING-FLUCH, WINZIGE GRÜNE BÄUME DES WACKELPUDDINGS!!“" } },
+      { id: "m5", key: "papa", sender: "Papa", out: false, time: "19:42",
+        text: "Glückwunsch, du hast ein Gemüse erkannt. Zwei Bissen Brokkoli, sonst geht das WLAN auf Diät." },
+      { id: "m6", key: "lina", sender: "Lina (6)", out: true, time: "19:43",
+        text: "DU VERBRANNTER TOAST-DESASTER!! NICHT DAS WLAN!! Meine Roblox-Tiere verhungern, du totaler Popel-Popo!!" },
+      { id: "m7", key: "lina", sender: "Lina (6)", out: true, time: "19:43",
+        text: "SUPER-DUPER-FRIEDENS-DEAL: Ich lecke eine Erbse ab, schreie den Brokkoli an, bis er weint, und du kriegst meinen imaginären Drachen. WLAN BLEIBT AN, DU KNUDDEL-MONSTER!! Keine Rückzieher! Wenn Drachen besteuert werden, petze ich beim Hund!!" },
+      { id: "m8", key: "hund", sender: "Hund", out: false, time: "19:44",
+        text: "Ich sage für keinen Drachen aus. Wirf ein Stück Brokkoli runter, dann halte ich den Mund.",
+        reactions: ["🥦 1"] },
+      { id: "m9", key: "papa", sender: "Papa", out: false, time: "19:44",
+        text: "Du hast nicht mal Daumen für den Router. Sitz." },
+      { id: "m10", key: "lina", sender: "Lina (6)", out: true, time: "19:44",
+        text: "OH APFELMUS-VERRAT!! Und falls gleich ein Flugzeug fällt, ist das WLAN eh egal – hauptsache die Wolken sind weich!!" },
+      { id: "m11", key: "nachbarin", sender: "Nachbarin", out: false, time: "19:45",
+        text: "Okay, der Rauchmelder piept jetzt im Takt zu eurem Gespräch. Ich habe die Feuerwehr trotzdem mal vorgewarnt." },
+      { id: "m12", key: "lina", sender: "Lina (6)", out: true, time: "19:45",
+        text: "DU KÜRBIS-SCHRAUBE!! Der Rauchmelder singt nur Karaoke!! Er will einfach einen Keks!!" },
+      { id: "m13", key: "papa", sender: "Papa", out: false, time: "19:46",
+        text: "Lina, der Keks ist durchgebrannt. Und der Topf hat jetzt eine eigene Postleitzahl." },
+      { id: "m14", key: "lina", sender: "Lina (6)", out: true, time: "19:46",
+        text: "OH MARMELADEN-KATASTROPHE!! Dann nennen wir ihn einfach Herr Schwarzer Pfannkuchen und laden ihn zum Tee ein!!" },
+      { id: "m15", key: "hund", sender: "Hund", out: false, time: "19:46",
+        text: "Solange er nicht nach Brokkoli schmeckt, bin ich dabei. Immer noch kein Stück geflogen." },
+      { id: "m16", key: "lina", sender: "Lina (6)", out: true, time: "19:47",
+        text: "DU KÄSEKUCHEN-KRÜMEL!! Du bist ein bestechlicher Teppich-Fuchs!!" },
+      { id: "m17", key: "papa", sender: "Papa", out: false, time: "19:47",
+        text: "Leg den Drachen ab, iss einen Brokkoli, dann reden wir über den Router." },
+      { id: "m18", key: "lina", sender: "Lina (6)", out: true, time: "19:48",
+        text: "OH WAFFEL-TYRANNEI!! Ich verhandle mit dir nicht, du Pinguin-im-Bademantel!!" },
+      { id: "m19", key: "lina", sender: "Lina (6)", out: true, time: "19:48",
+        voice: { duration: "0:07", transcript: "„HALLO ERBSEN, IHR SEID NUR GRÜNE MURMELN MIT SCHLAF-MASKE, SCHÄMT EUCH!!“" } },
+      { id: "m20", key: "nachbarin", sender: "Nachbarin", out: false, time: "19:49",
+        text: "Die Sirene ist jetzt direkt vor eurem Zaun. Soll ich den Feuerwehrleuten sagen, dass sie erst den Brokkoli begutachten sollen?" },
+      { id: "m21", key: "lina", sender: "Lina (6)", out: true, time: "19:49",
+        text: "JAAA, DU HONIG-BLITZ!! Sag ihnen, sie sollen Blaulicht für den Nachtisch anmachen!! Und wenn sie Schläuche ausrollen, dann bitte mit Glitzer-Wasser!!" },
+      { type: "system", label: "🚒 Feuerwehr-Chef ist der Gruppe beigetreten" },
+      { id: "m22", key: "feuerwehr", sender: "Feuerwehr-Chef", out: false, time: "19:50",
+        text: "Guten Abend, Familie Chaos. Wir stehen vor der Tür. Raucht es hier oder diskutieren wir gerade über Hülsenfrüchte?" },
+      { id: "m23", key: "lina", sender: "Lina (6)", out: true, time: "19:50",
+        text: "BEIDES, DU SIRUP-GENERAL!! Der Herd hat Husten und Papa ist ein Erbsen-Diktator!!" },
+      { id: "m24", key: "papa", sender: "Papa", out: false, time: "19:50",
+        text: "Guten Abend. Die Pfanne ist aus, Fenster sind auf, Tochter verweigert Chlorophyll." },
+      { id: "m25", key: "hund", sender: "Hund", out: false, time: "19:51",
+        text: "Ich wollte nur kurz festhalten: Ich habe die Tür nicht geöffnet. Und der Drache hat keine Versicherung." },
+      { id: "m26", key: "lina", sender: "Lina (6)", out: true, time: "19:51",
+        text: "OH BUTTERBREZEL-DOPPELVERRAT!! Jetzt macht der Hund auch noch PR für die Feuerwehr!!" },
+      { id: "m27", key: "feuerwehr", sender: "Feuerwehr-Chef", out: false, time: "19:52",
+        text: "Wir gehen kurz rein und prüfen die Küche. Wenn der WLAN-Router noch steht, darf er bleiben." },
+      { id: "m28", key: "lina", sender: "Lina (6)", out: true, time: "19:52",
+        text: "OH ZUCKERWATTE-SIEG!! Router gerettet!! Aber der Brokkoli kriegt trotzdem Hausarrest!!" },
+      { id: "m29", key: "trupp", sender: "Feuerwehr-Trupp 2", out: false, time: "19:53",
+        text: "Kurzes Update aus der Küche: Pfanne ist kalt, Toast ist im Ruhestand, aber jemand hat drei Löffel Erdnussbutter an den Kühlschrank geklebt." },
+      { id: "m30", key: "lina", sender: "Lina (6)", out: true, time: "19:53",
+        text: "DAS WAR KUNST, DU SAHNE-BÜCHSE!! Mona Pfannkuchen braucht einen Rahmen!!" },
+      { id: "m31", key: "papa", sender: "Papa", out: false, time: "19:54",
+        text: "Der Rahmen ist ein Geschirrtuch. Und der Kühlschrank hat jetzt eine Glasur." },
+      { id: "m32", key: "nachbarin", sender: "Nachbarin", out: false, time: "19:54",
+        text: "Soll ich noch einen Topf Tee aufsetzen? Oder einen Feuerlöscher für den Nachtisch?" },
+      { id: "m33", key: "lina", sender: "Lina (6)", out: true, time: "19:55",
+        text: "TEE, DU KEKSDOSEN-ORAKEL!! Aber mit drei Zuckertürmen und ohne grüne Spione!!" },
+      { id: "m34", key: "hund", sender: "Hund", out: false, time: "19:55",
+        text: "Wenn Tee, dann ohne Minze. Ich bin heute schon genug verarscht worden." },
+      { id: "m35", key: "lina", sender: "Lina (6)", out: true, time: "19:56",
+        text: "DU PLÜSCH-DIPLOMAT!! Du kriegst einen Krümel vom Rand, aber nur wenn du den Drachen nicht anbellst!!" },
+      { id: "m36", key: "feuerwehr", sender: "Feuerwehr-Chef", out: false, time: "19:57",
+        text: "Einsatz abgeschlossen. Keine Verletzten, nur ein schwer angeschlagener Brokkoli. Wir schreiben „Kulinarischer Fehlalarm“ ins Protokoll." },
+      { id: "m37", key: "lina", sender: "Lina (6)", out: true, time: "19:57",
+        text: "OH KAKAOPULVER-EHRENURKUNDE!! Danke, Herr Blaulicht-Waffel!!" },
+      { type: "system", label: "👩🏽‍🎤 Mama ist jetzt online – von einem Konzert in einem anderen Land ✈️🎶" },
+      { id: "m38", key: "mama", sender: "Mama (Konzert im Ausland)", out: false, time: "19:58",
+        text: "Äh… ich stehe hier in einem anderen Land beim Konzert, es ist mega laut und ich hatte kein Netz. Warum steht ein Löschzug vor unserem Vorgarten und wer hat „Apfelmus-Verrat“ gesagt?!" },
+      { id: "m39", key: "lina", sender: "Lina (6)", out: true, time: "19:58",
+        text: "MAMA!! DU HEIDELBEER-WELTREISE-QUEEN!! Der Herd war kurz wütend, aber wir haben alles mit Liebe und Schimpfwörtern gelöst!!" },
+      { id: "m40", key: "mama", sender: "Mama (Konzert im Ausland)", out: false, time: "19:59",
+        text: "Ich fliege morgen nach Hause und bringe Brezeln mit. Und Lina: zwei Bissen Brokkoli, dann gibt es Nachtisch." },
+      { id: "m41", key: "lina", sender: "Lina (6)", out: true, time: "19:59",
+        text: "OH SCHOKOLADEN-NUGGETS-WAFFENSTILLSTAND!! Ich nehme die Brezeln, die Erbsen gehen ins Bett und der Hund kriegt einen Kuss auf die Nase!!" },
+      { id: "n0", key: "mama", sender: "Mama (Konzert im Ausland)", out: false, time: "19:59",
+        text: "Und Fräulein, was sind das bitte für Schimpfwörter?! „Popel-Popo“? „Du Zimtschnecken-Kopf“? Das finde ich gar nicht toll." },
+      { id: "n1", key: "papa", sender: "Papa", out: false, time: "19:59",
+        text: "HAHAHA „Pinguin-im-Bademantel“ 😂😂 Sorry, Schatz, aber der war richtig gut." },
+      { id: "n2", key: "mama", sender: "Mama (Konzert im Ausland)", out: false, time: "19:59",
+        text: "NICHT LACHEN. Sie ist 6! Wenn du lachst, macht sie weiter." },
+      { id: "n3", key: "lina", sender: "Lina (6)", out: true, time: "19:59",
+        text: "Ich bin heute 6, Mama!! Das sind jetzt GROSSE Wörter, du Geburtstags-Gurke!!" },
+      { id: "n4", key: "papa", sender: "Papa", out: false, time: "19:59",
+        text: "„Geburtstags-Gurke“ 🤣 Ich kann nicht mehr." },
+      { id: "n5", key: "mama", sender: "Mama (Konzert im Ausland)", out: false, time: "19:59",
+        text: "Ihr zwei… Alles Gute, mein Schatz ❤️ Aber ab morgen heißt es „bitte“ statt „Popel-Popo“." },
+      { id: "m42", key: "papa", sender: "Papa", out: false, time: "20:00",
+        text: "Ich mache schon mal den Router neu an. Und Lina, der Löffel wartet." },
+      { id: "m43", key: "lina", sender: "Lina (6)", out: true, time: "20:00",
+        text: "DU KÜRBISKUCHEN-CHEF!! Ein Bissen für den Frieden, ein Bissen für den Drachen – und dann GUUUUTE NACHT, DU SCHLAF-TOAST!!" },
+      { id: "m44", key: "hund", sender: "Hund", out: false, time: "20:01",
+        text: "Gute Nacht. Wenn morgen wieder Brokkoli liegt, melde ich mich krank." },
+      { id: "m45", key: "nachbarin", sender: "Nachbarin", out: false, time: "20:01",
+        text: "Schlaf gut, Familie Chaos. Morgen früh bringe ich frische Brötchen – ohne Röstaromen." },
+      { id: "m46", key: "lina", sender: "Lina (6)", out: true, time: "20:02",
+        text: "DANKE, DU ZIMT-ENGEL!!" },
+      { id: "m47", key: "lina", sender: "Lina (6)", out: true, time: "20:02",
+        voice: { duration: "0:02", transcript: "„SNORE-NUGGETS!!“" } }
+    ];
+
+    const chatEl = document.getElementById("chat");
+    const msgInput = document.getElementById("msgInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const speedBtn = document.getElementById("speedBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const progressLabel = document.getElementById("progressLabel");
+    const emojiBtn = document.getElementById("emojiBtn");
+
+    let replayTimer = null;
+    let speed = 1;
+    const speeds = [1, 1.5, 2, 0.75];
+    let speedIdx = 0;
+
+    const WAVE_HEIGHTS = [35, 65, 90, 50, 80, 100, 45, 70, 95, 55, 85, 40, 75, 90, 60, 80, 50, 65, 40, 30];
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function createVoiceHtml(voice, id) {
+      const bars = WAVE_HEIGHTS.map((h, i) => `<span style="height:${h}%" data-bar="${i}"></span>`).join("");
+      return `
+        <div class="voice-box">
+          <button class="play-btn" type="button" data-voice="${id}" aria-label="Abspielen">▶</button>
+          <div class="wave-wrap">
+            <div class="wave-bars">${bars}</div>
+            <div class="voice-meta">
+              <span>${voice.duration}</span>
+              <span>Tippen für Text</span>
+            </div>
+          </div>
+        </div>
+        <div class="voice-transcript">${escapeHtml(voice.transcript)}</div>
+      `;
+    }
+
+    function renderMessage(item, prevItem) {
+      if (item.type === "date") {
+        const el = document.createElement("div");
+        el.className = "date-chip";
+        el.textContent = item.label;
+        return el;
+      }
+      if (item.type === "system") {
+        const el = document.createElement("div");
+        el.className = "system-msg";
+        el.textContent = item.label;
+        return el;
+      }
+
+      const profile = PROFILES[item.key] || { emoji: "🙂", bg: "#e9edef", color: "#008069" };
+      const sameSenderAsPrev =
+        prevItem &&
+        !prevItem.type &&
+        prevItem.out === item.out &&
+        prevItem.sender === item.sender;
+
+      const row = document.createElement("div");
+      row.className = `msg-row ${item.out ? "outgoing" : "incoming"} ${sameSenderAsPrev ? "" : "first"}`;
+
+      const pfp = document.createElement("div");
+      pfp.className = `emoji-pfp ${sameSenderAsPrev ? "hidden" : ""}`;
+      pfp.style.background = profile.bg;
+      pfp.textContent = profile.emoji;
+      pfp.title = item.sender;
+
+      const col = document.createElement("div");
+      col.className = "msg-col";
+
+      const senderHtml = !item.out && !sameSenderAsPrev
+        ? `<div class="sender" style="color:${profile.color}">${escapeHtml(item.sender)}</div>`
+        : "";
+
+      const contentHtml = item.voice
+        ? createVoiceHtml(item.voice, item.id)
+        : `<span class="msg-text">${escapeHtml(item.text)}</span>`;
+
+      const checksHtml = item.out ? `<span class="checks">✓✓</span>` : "";
+
+      col.innerHTML = `
+        <div class="bubble">
+          ${senderHtml}
+          ${contentHtml}
+          <span class="meta-line">${item.time} ${checksHtml}</span>
+        </div>
+      `;
+
+      if (item.reactions && item.reactions.length) {
+        const rec = document.createElement("div");
+        rec.className = "reactions";
+        rec.innerHTML = item.reactions.map(r => `<span class="reaction-pill">${r}</span>`).join("");
+        col.appendChild(rec);
+      }
+
+      row.appendChild(pfp);
+      row.appendChild(col);
+
+      if (item.voice) {
+        const playBtn = row.querySelector(".play-btn");
+        const transcript = row.querySelector(".voice-transcript");
+        const bars = [...row.querySelectorAll(".wave-bars span")];
+        let interval = null;
+
+        playBtn.addEventListener("click", () => {
+          transcript.classList.toggle("show");
+          if (interval) {
+            clearInterval(interval);
+            interval = null;
+            playBtn.classList.remove("playing");
+            playBtn.textContent = "▶";
+            bars.forEach(b => b.classList.remove("active"));
+            return;
+          }
+          playBtn.classList.add("playing");
+          playBtn.textContent = "❚❚";
+          let idx = 0;
+          interval = setInterval(() => {
+            bars.forEach((b, i) => b.classList.toggle("active", i <= idx));
+            idx++;
+            if (idx >= bars.length) {
+              clearInterval(interval);
+              interval = null;
+              playBtn.classList.remove("playing");
+              playBtn.textContent = "▶";
+              setTimeout(() => bars.forEach(b => b.classList.remove("active")), 400);
+            }
+          }, 110);
+        });
+      }
+
+      return row;
+    }
+
+    const subEl = document.querySelector(".chat-sub");
+    const subText = subEl.textContent;
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let history = [...MESSAGES];
+    let shown = 0;          // Anzahl der sichtbaren Einträge
+    let playing = false;
+
+    function addNext() {
+      const item = history[shown];
+      chatEl.appendChild(renderMessage(item, history[shown - 1]));
+      shown++;
+    }
+
+    function update() {
+      const count = list => list.filter(m => !m.type).length;
+      progressLabel.textContent = `${count(history.slice(0, shown))}/${count(history)}`;
+      backBtn.disabled = count(history.slice(0, shown)) <= 1;
+      replayBtn.textContent = playing ? "⏸ Pause"
+        : shown < history.length ? "▶ Fortsetzen" : "▶ Live-Replay";
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    function hideTyping() {
+      chatEl.querySelector(".typing-row")?.remove();
+      subEl.textContent = subText;
+    }
+
+    function stop() {
+      clearTimeout(replayTimer);
+      playing = false;
+      hideTyping();
+    }
+
+    function showUntil(n) {
+      chatEl.innerHTML = "";
+      shown = 0;
+      while (shown < n) addNext();
+      update();
+    }
+
+    function showTyping(item) {
+      const p = PROFILES[item.key];
+      const what = item.voice ? "nimmt auf…" : "schreibt…";
+      const row = document.createElement("div");
+      row.className = `msg-row typing-row first ${item.out ? "outgoing" : "incoming"}`;
+      row.innerHTML = `<div class="emoji-pfp" style="background:${p.bg}">${p.emoji}</div>
+        <div class="msg-col"><div class="bubble"><div class="typing"><i></i><i></i><i></i><span>${what}</span></div></div></div>`;
+      chatEl.appendChild(row);
+      subEl.textContent = `${item.sender} ${what}`;
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    // Zeiten in Millisekunden, abhängig von der Textlänge
+    const typingTime = m => m.voice ? 1500 : Math.min(700 + m.text.length * 15, 2500);
+    const readingTime = m => m.voice ? 3500 : 1500 + m.text.length * 65;
+
+    function wait(ms, fn) {
+      replayTimer = setTimeout(fn, ms / speed);
+    }
+
+    function play() {
+      if (!playing) return;
+      const item = history[shown];
+      if (!item) { playing = false; update(); return; }
+      if (item.type) {
+        addNext(); update();
+        wait(800, play);
+        return;
+      }
+      showTyping(item);
+      wait(typingTime(item), () => {
+        hideTyping();
+        addNext(); update();
+        wait(readingTime(item), play);
+      });
+    }
+
+    function toggleReplay() {
+      if (playing) { stop(); update(); return; }
+      if (shown >= history.length) showUntil(0);
+      playing = true;
+      update();
+      play();
+    }
+
+    function stepForward() {
+      stop();
+      if (shown >= history.length) showUntil(0);
+      while (history[shown]?.type) addNext();
+      if (shown < history.length) addNext();
+      update();
+    }
+
+    function stepBack() {
+      stop();
+      let n = shown - 1;
+      while (n > 0 && history[n - 1].type) n--;
+      showUntil(n);
+    }
+
+    function sendUserMessage() {
+      const text = msgInput.value.trim();
+      if (!text) return;
+      const now = new Date();
+      const time = now.toTimeString().slice(0, 5);
+      const newMsg = {
+        id: "u_" + Date.now(),
+        key: "lina",
+        sender: "Lina (6)",
+        out: true,
+        time,
+        text
+      };
+      stop();
+      history.push(newMsg);
+      showUntil(history.length);
+      msgInput.value = "";
+      msgInput.style.height = "auto";
+    }
+
+    sendBtn.addEventListener("click", sendUserMessage);
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendUserMessage();
+      }
+    });
+    msgInput.addEventListener("input", () => {
+      msgInput.style.height = "auto";
+      msgInput.style.height = Math.min(msgInput.scrollHeight, 100) + "px";
+    });
+
+    replayBtn.addEventListener("click", toggleReplay);
+    nextBtn.addEventListener("click", stepForward);
+    backBtn.addEventListener("click", stepBack);
+    clearBtn.addEventListener("click", () => { stop(); history = [...MESSAGES]; showUntil(history.length); });
+    speedBtn.addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      speed = speeds[speedIdx];
+      speedBtn.textContent = speed + "x";
+      speedBtn.classList.toggle("active", speed !== 1);
+    });
+
+    emojiBtn.addEventListener("click", () => {
+      const extras = [" 🥦", " 🚒", " 🥨", " 🐶", " 🧁"];
+      msgInput.value += extras[Math.floor(Math.random() * extras.length)];
+      msgInput.focus();
+    });
+
+    showUntil(history.length);
+  </script>
+
+</body></html>
